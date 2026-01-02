@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  agentaudio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agentaudio:latest
+    container_name: agentaudio
+    
+    # Habilitar GPU (requiere nvidia-docker)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    # Variables de entorno (sobrescribe .env)
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-http://host.docker.internal:1234/v1}
+      - GPT_MODEL=${GPT_MODEL:-gpt-4}
+      - WHISPER_MODEL=${WHISPER_MODEL:-medium}
+    
+    # Volúmenes para persistencia de datos
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./.env:/app/.env:ro
+    
+    # Puerto para Jupyter (opcional)
+    ports:
+      - "8888:8888"
+    
+    # Modo interactivo
+    stdin_open: true
+    tty: true
+    
+    # Comando por defecto: bash interactivo
+    command: /bin/bash
+
+  # Servicio opcional: Jupyter Notebook
+  jupyter:
+    image: agentaudio:latest
+    container_name: agentaudio-jupyter
+    
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-http://host.docker.internal:1234/v1}
+    
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./:/app
+    
+    ports:
+      - "8889:8888"
+    
+    command: >
+      jupyter notebook
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --allow-root
+      --NotebookApp.token=''
+      --NotebookApp.password=''
+
+networks:
+  default:
+    name: agentaudio-network

@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+venv_gpu/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git
+.git/
+.gitignore
+.github/
+
+# Logs
+*.log
+logs/
+
+# Data (se monta como volumen)
+data/audios/*
+output/*
+!output/.gitkeep
+
+# Temporal
+tmp/
+temp/
+*.tmp
+
+# Documentation
+README.md
+QUICKSTART.md
+VERIFICATION_REPORT.md
+*.md
+!requirements.txt
+
+# Tests outputs
+test_output/
+test_results/
+
+# Environment
+.env.example
+.env.local
+.env.*.local

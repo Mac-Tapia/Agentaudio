@@ -1,0 +1,37 @@
+# Audio Processing
+pydub==0.25.1
+librosa==0.10.1
+soundfile==0.12.1
+scipy==1.11.4
+
+# Speech Recognition & Transcription
+openai-whisper==20231117
+torch==2.5.1+cu121
+torchaudio==2.5.1+cu121
+torchvision==0.20.1+cu121
+
+# Speaker Diarization
+pyannote.audio==3.1.1
+
+# AI & Language Models
+openai==1.6.1
+langchain==0.1.0
+langchain-openai==0.0.2
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.18.0
+
+# Jupyter
+jupyter==1.0.0
+notebook==7.0.6
+ipywidgets==8.1.1
+
+# Utilities
+python-dotenv==1.0.0
+tqdm==4.66.1
